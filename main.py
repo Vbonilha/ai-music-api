@@ -1,13 +1,14 @@
 import os
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import Response
 
-from music.generator import STYLES, generate
-from music.schemas import ErrorResponse, GenerateRequest, StylesResponse
+load_dotenv()  # must run before music.generator is imported (client uses env vars at module level)
 
-load_dotenv()
+from fastapi import FastAPI, HTTPException  # noqa: E402
+from fastapi.responses import Response  # noqa: E402
+
+from music.generator import STYLES, generate  # noqa: E402
+from music.schemas import ErrorResponse, GenerateRequest, StylesResponse  # noqa: E402
 
 app = FastAPI(
     title="AI Music API",
